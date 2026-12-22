@@ -355,6 +355,12 @@ html:not(.scrolled) .nav.home:not(.open) .mark-name { opacity: 0; }
   .rack { --w: min(24rem, 72svh * 0.6667, 62vw); }
   .big-cover { min-height: 0; max-height: 74svh; }
 }
+/* ---------- Netlify's badge sits in the bottom right corner. The pinned window can't scroll past it, so it makes room while the badge is there. ---------- */
+@media (max-width: 47.5rem) and (max-aspect-ratio: 5/4) { body:has(#nl-badge-frame) .pin { padding-bottom: 4rem; } }
+@media (max-width: 47.5rem) and (max-height: 38rem) and (max-aspect-ratio: 5/4) {
+  body:has(#nl-badge-frame) .pin .words h3 { font-size: 1.6rem; margin-bottom: 0.15rem; } body:has(#nl-badge-frame) .pin .words .kind { font-size: 1.05rem; margin-bottom: 0.2rem; } body:has(#nl-badge-frame) .pin .words p:not(.kind) { line-height: 1.32; }
+}
+@media (max-height: 30rem) and (min-aspect-ratio: 5/4) { body:has(#nl-badge-frame) :is(.slip.s3, .slip.s1:last-child) { bottom: 3.7rem; } }
 
 /* ---------- Fingers need more to aim at than a pointer does. ---------- */
 @media (pointer: coarse) {
