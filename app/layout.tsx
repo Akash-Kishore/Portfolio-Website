@@ -21,8 +21,9 @@ const skipIntro = `document.documentElement.classList.add('js');try{if(sessionSt
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${italic.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: skipIntro + earlyArt }} /></head>
       <body>
+        {/* First in the body, not in the head: Netlify adds a comment to the head, and React then fails to match a script there. */}
+        <script dangerouslySetInnerHTML={{ __html: skipIntro + earlyArt }} />
         <noscript><style>{'.intro{display:none!important}'}</style></noscript>
         <Shell>{children}</Shell>
       </body>

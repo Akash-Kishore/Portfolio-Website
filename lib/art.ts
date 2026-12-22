@@ -15,5 +15,5 @@ export function fetchLayer(name: string) {
   return fetch(`/art/${isSmall() && SMALL.includes(name) ? 'small/' : ''}${name}.webp`);
 }
 
-/** Runs in the page's head, so the artwork is on its way before the rest of the code has arrived. */
+/** Runs at the very start of the page, so the artwork is on its way before the rest of the code has arrived. */
 export const earlyArt = `if(location.pathname==='/'){try{var s=Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio,1.75)<1700&&Math.min(innerWidth,innerHeight)<600,m=${JSON.stringify(SMALL)};window.art={small:s,files:{}};${JSON.stringify(LAYERS)}.forEach(function(n){var f=fetch('/art/'+(s&&m.indexOf(n)>=0?'small/':'')+n+'.webp');f.catch(function(){});art.files[n]=f})}catch(e){}}`;

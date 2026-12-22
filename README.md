@@ -2,6 +2,8 @@
 
 My portfolio website: quantum computing and applied machine learning projects, research, achievements and résumé, set in a hand-coded watercolour world.
 
+**Live site: [akash-kishore.netlify.app](https://akash-kishore.netlify.app)**
+
 ![The landing page: a watercolour planet with five moons above an observatory](docs/landing.webp)
 
 ## What's inside
@@ -54,6 +56,8 @@ art/                  Python scripts that paint the artwork
 ```
 
 To update the text, edit `lib/content.ts`. To update the résumé, replace `public/Akash_Kishore_Resume.pdf` with a file of the same name.
+
+Netlify publishes every push to `main`, usually within a minute or two.
 
 <details>
 <summary>Repainting the artwork</summary>
