@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from 'next';
+import { Libre_Caslon_Condensed, Vazirmatn, Viaoda_Libre } from 'next/font/google';
+import { Shell } from '@/components/ui/Shell';
+import { earlyArt } from '@/lib/art';
+import './globals.css';
+
+const display = Viaoda_Libre({ subsets: ['latin'], weight: '400', variable: '--display' });
+const sans = Vazirmatn({ subsets: ['latin'], variable: '--sans' });
+const italic = Libre_Caslon_Condensed({ subsets: ['latin'], style: 'italic', variable: '--italic' });
+
+export const metadata: Metadata = {
+  title: { default: 'Akash Kishore, quantum computing and machine learning', template: '%s | Akash Kishore' },
+  description:
+    'Akash Kishore is an engineering student in Bangalore working on quantum computing, machine learning and the tools that explain them.',
+};
+export const viewport: Viewport = { themeColor: '#110D13' };
+
+/** Runs before paint, so returning visitors never see a flash of the loading screen. */
+const skipIntro = `document.documentElement.classList.add('js');try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable} ${italic.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: skipIntro + earlyArt }} /></head>
+      <body>
+        <noscript><style>{'.intro{display:none!important}'}</style></noscript>
+        <Shell>{children}</Shell>
+      </body>
+    </html>
+  );
+}
