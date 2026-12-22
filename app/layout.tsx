@@ -9,9 +9,11 @@ const sans = Vazirmatn({ subsets: ['latin'], variable: '--sans' });
 const italic = Libre_Caslon_Condensed({ subsets: ['latin'], style: 'italic', variable: '--italic' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://akash-kishore.netlify.app'), // Shared links need the full address of the preview picture.
   title: { default: 'Akash Kishore, quantum computing and machine learning', template: '%s | Akash Kishore' },
   description:
-    'Akash Kishore is an engineering student in Bangalore working on quantum computing, machine learning and the tools that explain them.',
+    'Electronics and telecom engineer with a keen interest in building and testing projects, from Arduino robots to web apps. Quantum computing is the field I love most.',
+  openGraph: { type: 'website', siteName: 'Akash Kishore', locale: 'en_US' },
 };
 export const viewport: Viewport = { themeColor: '#110D13' };
 

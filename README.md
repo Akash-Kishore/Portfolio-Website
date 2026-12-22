@@ -46,7 +46,7 @@ Then open http://localhost:3100. For the finished version, run `npm run build` a
 ## Where things live
 
 ```
-app/                  Pages: home, one page per project, résumé
+app/                  Pages: home, one page per project, résumé, and the picture shown with shared links
 components/scene/     The landing page painting and the armillary sphere
 components/sections/  Projects, medals, and the extracurriculars window
 components/ui/        Navigation, loading screen, cursor, page transitions, charts
